@@ -15,6 +15,7 @@
       --text-muted: #cbd5e1;
       --border: #1e293b;
       --accent: #38bdf8;
+      --multi-day: #0284c7;
     }
 
     * {
@@ -338,6 +339,13 @@
       font-size: 0.92rem;
     }
 
+    .field-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
     .form-row {
       display: flex;
       gap: 8px;
@@ -347,7 +355,65 @@
       flex: 1;
     }
 
-    .task-form button {
+    .file-upload-btn {
+      background-color: var(--black);
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      display: block;
+    }
+
+    .file-upload-btn input[type="file"] {
+      display: none;
+    }
+
+    .preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--white);
+      background-color: var(--black);
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .thumb-remove {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: rgba(0, 0, 0, 0.8);
+      color: var(--white);
+      border: 1px solid var(--white);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 0.75rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .task-form button[type="submit"] {
       background-color: var(--white);
       color: var(--black);
       border: none;
@@ -358,6 +424,7 @@
       cursor: pointer;
     }
 
+    /* Cards de Tarefa / Monitor do Dia */
     .task-list {
       list-style: none;
       display: flex;
@@ -368,10 +435,20 @@
     .task-item {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 12px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item.multi-day-card {
+      border-left: 4px solid var(--accent);
+    }
+
+    .task-top-row {
+      display: flex;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
@@ -397,15 +474,34 @@
       color: var(--text-muted);
     }
 
-    .del-btn {
+    .task-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
       background: transparent;
       border: 1px solid var(--text-muted);
       color: var(--white);
       border-radius: 6px;
       padding: 4px 8px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       cursor: pointer;
-      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .mini-btn.photo-btn {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .task-attachments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
     }
 
     .empty-msg {
@@ -457,7 +553,7 @@
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      height: 44px;
+      height: 46px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -465,6 +561,7 @@
       font-size: 0.9rem;
       cursor: pointer;
       position: relative;
+      overflow: hidden;
     }
 
     .cal-day.empty {
@@ -473,8 +570,13 @@
       cursor: default;
     }
 
-    .cal-day.today {
+    .cal-day.multi-day {
+      background-color: rgba(2, 132, 199, 0.28);
       border-color: var(--accent);
+    }
+
+    .cal-day.today {
+      border: 2px solid var(--accent);
       font-weight: 700;
     }
 
@@ -484,22 +586,121 @@
       font-weight: 700;
     }
 
+    .cal-indicators {
+      display: flex;
+      gap: 3px;
+      margin-top: 2px;
+    }
+
     .cal-dot {
       width: 5px;
       height: 5px;
       border-radius: 50%;
       background-color: var(--accent);
-      margin-top: 2px;
     }
 
     .cal-day.selected .cal-dot {
       background-color: var(--black);
     }
 
+    .cal-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background-color: var(--accent);
+    }
+
+    .cal-day.selected .cal-bar {
+      background-color: var(--black);
+    }
+
+    .cal-legend {
+      display: flex;
+      gap: 14px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .legend-bar {
+      width: 14px;
+      height: 5px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
     .selected-day-title {
       font-size: 0.95rem;
       font-weight: 700;
       margin: 18px 0 10px;
+    }
+
+    /* Monitor do Dia */
+    .monitor-box {
+      background-color: var(--black);
+      border: 1px solid var(--white);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .monitor-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Modal de Imagem em Tela Cheia */
+    .img-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .img-modal.open {
+      display: flex;
+    }
+
+    .img-modal img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 10px;
+      border: 1px solid var(--white);
+    }
+
+    .img-modal button {
+      margin-top: 16px;
+      background-color: var(--white);
+      color: var(--black);
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -512,7 +713,6 @@
   <main>
     <!-- Menu Principal -->
     <section id="home-view">
-      <!-- Pequena aba: Hoje e Amanhã -->
       <div class="upcoming-box">
         <div class="upcoming-title">Vencem em breve</div>
         <div class="upcoming-group">
@@ -571,7 +771,6 @@
 
     <!-- Tela da Área Selecionada -->
     <section id="area-view">
-      <!-- Seção de Atalhos (Google Sheets / Links) -->
       <div class="shortcuts-section">
         <div class="shortcuts-header">
           <h3>Atalhos / Planilhas</h3>
@@ -587,14 +786,28 @@
         <div class="shortcuts-grid" id="shortcuts-grid"></div>
       </div>
 
-      <!-- Seção de Tarefas -->
       <div class="section-subtitle">Tarefas</div>
       <form class="task-form" onsubmit="addAreaTask(event)">
-        <input type="text" id="task-input" placeholder="Nova tarefa ou compromisso..." required />
+        <input type="text" id="task-input" placeholder="Nova tarefa ou evento..." required />
         <div class="form-row">
-          <input type="date" id="task-date" />
+          <div>
+            <span class="field-label">Data inicial</span>
+            <input type="date" id="task-date" />
+          </div>
+          <div>
+            <span class="field-label">Até (opcional)</span>
+            <input type="date" id="task-end-date" />
+          </div>
+        </div>
+        <div>
+          <span class="field-label">Horário (opcional)</span>
           <input type="time" id="task-time" />
         </div>
+        <label class="file-upload-btn">
+          + Anexar foto / banner
+          <input type="file" accept="image/*" multiple onchange="handleDraftFiles(event, 'area')" />
+        </label>
+        <div class="preview-strip" id="area-draft-preview"></div>
         <button type="submit">Adicionar (vai para o calendário se tiver data)</button>
       </form>
       <ul class="task-list" id="task-list"></ul>
@@ -614,30 +827,63 @@
       </div>
       <div class="cal-days" id="cal-days"></div>
 
+      <div class="cal-legend">
+        <div class="legend-item"><span class="legend-dot"></span> Compromisso no dia</div>
+        <div class="legend-item"><span class="legend-bar"></span> Evento de vários dias</div>
+      </div>
+
       <div class="selected-day-title" id="selected-day-title"></div>
 
       <form class="task-form" onsubmit="addCalendarTask(event)">
-        <input type="text" id="cal-task-input" placeholder="Novo compromisso neste dia..." required />
+        <input type="text" id="cal-task-input" placeholder="Novo compromisso ou evento..." required />
         <div class="form-row">
-          <input type="time" id="cal-task-time" />
-          <select id="cal-task-area">
-            <option value="ufsc">UFSC</option>
-            <option value="babitonga">Babitonga</option>
-            <option value="particular" selected>Particular</option>
-          </select>
+          <div>
+            <span class="field-label">Até (se durar vários dias)</span>
+            <input type="date" id="cal-task-end-date" />
+          </div>
+          <div>
+            <span class="field-label">Horário (opcional)</span>
+            <input type="time" id="cal-task-time" />
+          </div>
         </div>
+        <select id="cal-task-area">
+          <option value="ufsc">UFSC</option>
+          <option value="babitonga">Babitonga</option>
+          <option value="particular" selected>Particular</option>
+        </select>
+        <label class="file-upload-btn">
+          + Anexar foto / banner do evento
+          <input type="file" accept="image/*" multiple onchange="handleDraftFiles(event, 'calendar')" />
+        </label>
+        <div class="preview-strip" id="cal-draft-preview"></div>
         <button type="submit">Salvar no Calendário</button>
       </form>
 
-      <ul class="task-list" id="cal-task-list"></ul>
-      <p class="empty-msg" id="cal-empty-msg">Nenhum compromisso para este dia.</p>
+      <!-- Aba / Monitor do Dia com Tarefas e Anexos -->
+      <div class="monitor-box">
+        <div class="monitor-title">Monitor do Dia &amp; Anexos</div>
+        <ul class="task-list" id="cal-task-list"></ul>
+        <p class="empty-msg" id="cal-empty-msg">Nenhum compromisso para este dia.</p>
+      </div>
     </section>
   </main>
+
+  <!-- Input oculto para adicionar foto em tarefa já criada -->
+  <input type="file" id="existing-photo-input" accept="image/*" multiple style="display:none" onchange="handleExistingPhotoUpload(event)" />
+
+  <!-- Modal para ampliar banner/foto -->
+  <div class="img-modal" id="img-modal" onclick="closeModal()">
+    <img id="modal-img" src="" alt="Anexo ampliado" onclick="event.stopPropagation()" />
+    <button type="button" onclick="closeModal()">Fechar</button>
+  </div>
 
   <script>
     const AREA_LABELS = { ufsc: 'UFSC', babitonga: 'Babitonga', particular: 'Particular' };
     let currentArea = null;
     let calYear, calMonth, selectedDateStr;
+    let areaDraftImages = [];
+    let calDraftImages = [];
+    let photoTarget = null; // { area, index, origin }
 
     function toDateStr(dateObj) {
       const y = dateObj.getFullYear();
@@ -652,6 +898,24 @@
       return `${d}/${m}/${y}`;
     }
 
+    function taskCoversDate(task, dateStr) {
+      if (!task.date) return false;
+      const end = task.endDate && task.endDate >= task.date ? task.endDate : task.date;
+      return dateStr >= task.date && dateStr <= end;
+    }
+
+    function isMultiDay(task) {
+      return Boolean(task.date && task.endDate && task.endDate > task.date);
+    }
+
+    function formatTaskDateLabel(task) {
+      if (!task.date) return '';
+      if (isMultiDay(task)) {
+        return `${formatBR(task.date)} → ${formatBR(task.endDate)}`;
+      }
+      return formatBR(task.date);
+    }
+
     function getData() {
       const saved = localStorage.getItem('gestao_pessoal_v1');
       if (!saved) return { ufsc: [], babitonga: [], particular: [] };
@@ -664,8 +928,12 @@
     }
 
     function saveData(data) {
-      localStorage.setItem('gestao_pessoal_v1', JSON.stringify(data));
-      updateHome();
+      try {
+        localStorage.setItem('gestao_pessoal_v1', JSON.stringify(data));
+        updateHome();
+      } catch (err) {
+        alert('O armazenamento do navegador ficou cheio. Remova algumas fotos antigas para salvar novas.');
+      }
     }
 
     function getShortcuts() {
@@ -694,6 +962,114 @@
       return all;
     }
 
+    /* Compressão de imagem para caber bem no celular */
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleDraftFiles(event, origin) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      for (const file of files) {
+        const dataUrl = await compressImage(file);
+        if (origin === 'area') areaDraftImages.push(dataUrl);
+        else calDraftImages.push(dataUrl);
+      }
+      event.target.value = '';
+      renderDraftPreview(origin);
+    }
+
+    function renderDraftPreview(origin) {
+      const list = origin === 'area' ? areaDraftImages : calDraftImages;
+      const container = document.getElementById(origin === 'area' ? 'area-draft-preview' : 'cal-draft-preview');
+      container.innerHTML = list.map((src, i) => `
+        <div class="thumb-wrap">
+          <img src="${src}" alt="Prévia" onclick="openModal('${src}')" />
+          <button type="button" class="thumb-remove" onclick="removeDraftImage('${origin}', ${i})">×</button>
+        </div>
+      `).join('');
+    }
+
+    function removeDraftImage(origin, idx) {
+      if (origin === 'area') areaDraftImages.splice(idx, 1);
+      else calDraftImages.splice(idx, 1);
+      renderDraftPreview(origin);
+    }
+
+    function triggerAddPhotoToExisting(area, index, origin) {
+      photoTarget = { area, index, origin };
+      document.getElementById('existing-photo-input').click();
+    }
+
+    async function handleExistingPhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length || !photoTarget) return;
+      const data = getData();
+      const task = data[photoTarget.area][photoTarget.index];
+      if (!task.images) task.images = [];
+
+      for (const file of files) {
+        const dataUrl = await compressImage(file);
+        task.images.push(dataUrl);
+      }
+      saveData(data);
+      event.target.value = '';
+
+      if (photoTarget.origin === 'area') renderAreaTasks();
+      else renderCalendar();
+      photoTarget = null;
+    }
+
+    function removeImageFromTask(area, taskIndex, imgIndex, origin) {
+      const data = getData();
+      const task = data[area][taskIndex];
+      if (task && task.images) {
+        task.images.splice(imgIndex, 1);
+        saveData(data);
+      }
+      if (origin === 'area') renderAreaTasks();
+      else renderCalendar();
+    }
+
+    function openModal(src) {
+      document.getElementById('modal-img').src = src;
+      document.getElementById('img-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('img-modal').classList.remove('open');
+      document.getElementById('modal-img').src = '';
+    }
+
     function updateHome() {
       const data = getData();
       ['ufsc', 'babitonga', 'particular'].forEach(area => {
@@ -715,8 +1091,8 @@
       document.getElementById('count-calendario').textContent =
         scheduledCount === 1 ? '1 compromisso agendado' : `${scheduledCount} compromissos agendados`;
 
-      renderUpcomingList('today-list', allPending.filter(t => t.date === todayStr));
-      renderUpcomingList('tomorrow-list', allPending.filter(t => t.date === tomorrowStr));
+      renderUpcomingList('today-list', allPending.filter(t => taskCoversDate(t, todayStr)));
+      renderUpcomingList('tomorrow-list', allPending.filter(t => taskCoversDate(t, tomorrowStr)));
     }
 
     function renderUpcomingList(elementId, items) {
@@ -751,6 +1127,8 @@
 
     function openArea(areaKey, areaTitle) {
       currentArea = areaKey;
+      areaDraftImages = [];
+      renderDraftPreview('area');
       document.getElementById('header-title').textContent = areaTitle;
       hideAllViews();
       document.getElementById('area-view').style.display = 'block';
@@ -818,6 +1196,40 @@
       renderShortcuts();
     }
 
+    function buildTaskCardHtml(task, area, index, origin, showAreaTag) {
+      const meta = [];
+      if (task.date) meta.push(formatTaskDateLabel(task));
+      if (task.time) meta.push(task.time);
+      if (showAreaTag) meta.push(AREA_LABELS[area]);
+
+      const images = task.images || [];
+      const attachmentsHtml = images.length
+        ? `<div class="task-attachments">${images.map((src, imgIdx) => `
+            <div class="thumb-wrap">
+              <img src="${src}" alt="Anexo" onclick="openModal('${src}')" />
+              <button type="button" class="thumb-remove" title="Remover foto" onclick="removeImageFromTask('${area}', ${index}, ${imgIdx}, '${origin}')">×</button>
+            </div>
+          `).join('')}</div>`
+        : '';
+
+      return `
+        <div class="task-top-row">
+          <label>
+            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask('${area}', ${index}, '${origin}')" />
+            <div>
+              <span class="task-text">${task.text}</span>
+              ${meta.length ? `<span class="task-meta">${meta.join(' • ')}</span>` : ''}
+            </div>
+          </label>
+          <div class="task-actions">
+            <button type="button" class="mini-btn photo-btn" onclick="triggerAddPhotoToExisting('${area}', ${index}, '${origin}')">+ Foto</button>
+            <button type="button" class="mini-btn" onclick="deleteTask('${area}', ${index}, '${origin}')">Excluir</button>
+          </div>
+        </div>
+        ${attachmentsHtml}
+      `;
+    }
+
     /* Tarefas da Área */
     function renderAreaTasks() {
       const data = getData();
@@ -829,22 +1241,9 @@
       empty.style.display = tasks.length === 0 ? 'block' : 'none';
 
       tasks.forEach((task, index) => {
-        const meta = [];
-        if (task.date) meta.push(formatBR(task.date));
-        if (task.time) meta.push(task.time);
-
         const li = document.createElement('li');
-        li.className = `task-item ${task.done ? 'done' : ''}`;
-        li.innerHTML = `
-          <label>
-            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask('${currentArea}', ${index}, 'area')" />
-            <div>
-              <span class="task-text">${task.text}</span>
-              ${meta.length ? `<span class="task-meta">${meta.join(' • ')}</span>` : ''}
-            </div>
-          </label>
-          <button class="del-btn" onclick="deleteTask('${currentArea}', ${index}, 'area')">Excluir</button>
-        `;
+        li.className = `task-item ${task.done ? 'done' : ''} ${isMultiDay(task) ? 'multi-day-card' : ''}`;
+        li.innerHTML = buildTaskCardHtml(task, currentArea, index, 'area', false);
         list.appendChild(li);
       });
     }
@@ -853,16 +1252,29 @@
       e.preventDefault();
       const text = document.getElementById('task-input').value.trim();
       const date = document.getElementById('task-date').value;
+      let endDate = document.getElementById('task-end-date').value;
       const time = document.getElementById('task-time').value;
       if (!text || !currentArea) return;
 
+      if (!date || (endDate && endDate < date)) endDate = '';
+
       const data = getData();
-      data[currentArea].unshift({ text, date: date || '', time: time || '', done: false });
+      data[currentArea].unshift({
+        text,
+        date: date || '',
+        endDate: endDate || '',
+        time: time || '',
+        images: [...areaDraftImages],
+        done: false
+      });
       saveData(data);
 
       document.getElementById('task-input').value = '';
       document.getElementById('task-date').value = '';
+      document.getElementById('task-end-date').value = '';
       document.getElementById('task-time').value = '';
+      areaDraftImages = [];
+      renderDraftPreview('area');
       renderAreaTasks();
     }
 
@@ -872,6 +1284,8 @@
       calYear = now.getFullYear();
       calMonth = now.getMonth();
       selectedDateStr = toDateStr(now);
+      calDraftImages = [];
+      renderDraftPreview('calendar');
       document.getElementById('header-title').textContent = 'Calendário';
       hideAllViews();
       document.getElementById('calendar-view').style.display = 'block';
@@ -902,9 +1316,7 @@
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       const todayStr = toDateStr(new Date());
 
-      const allDatesWithTasks = new Set(
-        getAllTasksWithMeta().filter(t => t.date && !t.done).map(t => t.date)
-      );
+      const allActive = getAllTasksWithMeta().filter(t => t.date && !t.done);
 
       const grid = document.getElementById('cal-days');
       grid.innerHTML = '';
@@ -917,12 +1329,21 @@
 
       for (let d = 1; d <= daysInMonth; d++) {
         const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const dayTasks = allActive.filter(t => taskCoversDate(t, dateStr));
+        const hasSingle = dayTasks.some(t => !isMultiDay(t));
+        const hasMulti = dayTasks.some(t => isMultiDay(t));
+
         const cell = document.createElement('div');
         cell.className = 'cal-day';
+        if (hasMulti) cell.classList.add('multi-day');
         if (dateStr === todayStr) cell.classList.add('today');
         if (dateStr === selectedDateStr) cell.classList.add('selected');
 
-        cell.innerHTML = `<span>${d}</span>${allDatesWithTasks.has(dateStr) ? '<span class="cal-dot"></span>' : ''}`;
+        cell.innerHTML = `
+          <span>${d}</span>
+          ${hasSingle ? '<div class="cal-indicators"><span class="cal-dot"></span></div>' : ''}
+          ${hasMulti ? '<div class="cal-bar"></div>' : ''}
+        `;
         cell.onclick = () => {
           selectedDateStr = dateStr;
           renderCalendar();
@@ -937,7 +1358,7 @@
       document.getElementById('selected-day-title').textContent =
         `Compromissos de ${formatBR(selectedDateStr)}`;
 
-      const items = getAllTasksWithMeta().filter(t => t.date === selectedDateStr);
+      const items = getAllTasksWithMeta().filter(t => taskCoversDate(t, selectedDateStr));
       items.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
 
       const list = document.getElementById('cal-task-list');
@@ -947,17 +1368,8 @@
 
       items.forEach(item => {
         const li = document.createElement('li');
-        li.className = `task-item ${item.done ? 'done' : ''}`;
-        li.innerHTML = `
-          <label>
-            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTask('${item.area}', ${item.index}, 'calendar')" />
-            <div>
-              <span class="task-text">${item.text}</span>
-              <span class="task-meta">${item.time ? item.time + ' • ' : ''}${AREA_LABELS[item.area]}</span>
-            </div>
-          </label>
-          <button class="del-btn" onclick="deleteTask('${item.area}', ${item.index}, 'calendar')">Excluir</button>
-        `;
+        li.className = `task-item ${item.done ? 'done' : ''} ${isMultiDay(item) ? 'multi-day-card' : ''}`;
+        li.innerHTML = buildTaskCardHtml(item, item.area, item.index, 'calendar', true);
         list.appendChild(li);
       });
     }
@@ -965,16 +1377,29 @@
     function addCalendarTask(e) {
       e.preventDefault();
       const text = document.getElementById('cal-task-input').value.trim();
+      let endDate = document.getElementById('cal-task-end-date').value;
       const time = document.getElementById('cal-task-time').value;
       const area = document.getElementById('cal-task-area').value;
       if (!text || !selectedDateStr) return;
 
+      if (endDate && endDate < selectedDateStr) endDate = '';
+
       const data = getData();
-      data[area].unshift({ text, date: selectedDateStr, time: time || '', done: false });
+      data[area].unshift({
+        text,
+        date: selectedDateStr,
+        endDate: endDate || '',
+        time: time || '',
+        images: [...calDraftImages],
+        done: false
+      });
       saveData(data);
 
       document.getElementById('cal-task-input').value = '';
+      document.getElementById('cal-task-end-date').value = '';
       document.getElementById('cal-task-time').value = '';
+      calDraftImages = [];
+      renderDraftPreview('calendar');
       renderCalendar();
     }
 
