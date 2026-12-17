@@ -188,9 +188,133 @@
       color: var(--text-muted);
     }
 
+    /* Seção de Atalhos (Planilhas / Links) */
+    .shortcuts-section {
+      background-color: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    .shortcuts-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .shortcuts-header h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .toggle-shortcut-btn {
+      background-color: var(--white);
+      color: var(--black);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .shortcut-form {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shortcut-form.open {
+      display: flex;
+    }
+
+    .shortcut-form input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--white);
+      background-color: var(--bg-card);
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+
+    .shortcut-form button {
+      background-color: var(--accent);
+      color: var(--black);
+      border: none;
+      border-radius: 8px;
+      padding: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .shortcuts-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .shortcut-chip {
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-card);
+      border: 1px solid var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .shortcut-link {
+      color: var(--white);
+      text-decoration: none;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .shortcut-link:active {
+      background-color: var(--white);
+      color: var(--black);
+    }
+
+    .shortcut-del {
+      background: transparent;
+      border: none;
+      border-left: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .shortcut-empty {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
     /* Formulários de Tarefa */
     #area-view, #calendar-view {
       display: none;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 700;
     }
 
     .task-form {
@@ -447,6 +571,24 @@
 
     <!-- Tela da Área Selecionada -->
     <section id="area-view">
+      <!-- Seção de Atalhos (Google Sheets / Links) -->
+      <div class="shortcuts-section">
+        <div class="shortcuts-header">
+          <h3>Atalhos / Planilhas</h3>
+          <button type="button" class="toggle-shortcut-btn" id="toggle-shortcut-btn" onclick="toggleShortcutForm()">+ Adicionar atalho</button>
+        </div>
+
+        <form class="shortcut-form" id="shortcut-form" onsubmit="addShortcut(event)">
+          <input type="text" id="shortcut-name" placeholder="Nome (ex.: Planilha Financeira)" required />
+          <input type="text" id="shortcut-url" placeholder="Link (ex.: https://docs.google.com/...)" required />
+          <button type="submit">Salvar atalho</button>
+        </form>
+
+        <div class="shortcuts-grid" id="shortcuts-grid"></div>
+      </div>
+
+      <!-- Seção de Tarefas -->
+      <div class="section-subtitle">Tarefas</div>
       <form class="task-form" onsubmit="addAreaTask(event)">
         <input type="text" id="task-input" placeholder="Nova tarefa ou compromisso..." required />
         <div class="form-row">
@@ -526,6 +668,21 @@
       updateHome();
     }
 
+    function getShortcuts() {
+      const saved = localStorage.getItem('gestao_pessoal_shortcuts_v1');
+      if (!saved) return { ufsc: [], babitonga: [], particular: [] };
+      const parsed = JSON.parse(saved);
+      return {
+        ufsc: parsed.ufsc || [],
+        babitonga: parsed.babitonga || [],
+        particular: parsed.particular || []
+      };
+    }
+
+    function saveShortcuts(shortcuts) {
+      localStorage.setItem('gestao_pessoal_shortcuts_v1', JSON.stringify(shortcuts));
+    }
+
     function getAllTasksWithMeta() {
       const data = getData();
       const all = [];
@@ -598,9 +755,70 @@
       hideAllViews();
       document.getElementById('area-view').style.display = 'block';
       document.getElementById('back-btn').style.display = 'inline-block';
+
+      document.getElementById('shortcut-form').classList.remove('open');
+      document.getElementById('toggle-shortcut-btn').textContent = '+ Adicionar atalho';
+      renderShortcuts();
       renderAreaTasks();
     }
 
+    /* Atalhos */
+    function toggleShortcutForm() {
+      const form = document.getElementById('shortcut-form');
+      const btn = document.getElementById('toggle-shortcut-btn');
+      const isOpen = form.classList.toggle('open');
+      btn.textContent = isOpen ? 'Cancelar' : '+ Adicionar atalho';
+    }
+
+    function renderShortcuts() {
+      const shortcuts = getShortcuts()[currentArea] || [];
+      const grid = document.getElementById('shortcuts-grid');
+      grid.innerHTML = '';
+
+      if (shortcuts.length === 0) {
+        grid.innerHTML = '<span class="shortcut-empty">Nenhum atalho adicionado ainda.</span>';
+        return;
+      }
+
+      shortcuts.forEach((sc, index) => {
+        const chip = document.createElement('div');
+        chip.className = 'shortcut-chip';
+        chip.innerHTML = `
+          <a class="shortcut-link" href="${sc.url}" target="_blank" rel="noopener noreferrer">↗ ${sc.name}</a>
+          <button type="button" class="shortcut-del" title="Remover atalho" onclick="deleteShortcut(${index})">×</button>
+        `;
+        grid.appendChild(chip);
+      });
+    }
+
+    function addShortcut(e) {
+      e.preventDefault();
+      const name = document.getElementById('shortcut-name').value.trim();
+      let url = document.getElementById('shortcut-url').value.trim();
+      if (!name || !url || !currentArea) return;
+
+      if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+      }
+
+      const all = getShortcuts();
+      all[currentArea].push({ name, url });
+      saveShortcuts(all);
+
+      document.getElementById('shortcut-name').value = '';
+      document.getElementById('shortcut-url').value = '';
+      toggleShortcutForm();
+      renderShortcuts();
+    }
+
+    function deleteShortcut(index) {
+      const all = getShortcuts();
+      all[currentArea].splice(index, 1);
+      saveShortcuts(all);
+      renderShortcuts();
+    }
+
+    /* Tarefas da Área */
     function renderAreaTasks() {
       const data = getData();
       const tasks = data[currentArea] || [];
@@ -648,6 +866,7 @@
       renderAreaTasks();
     }
 
+    /* Calendário */
     function openCalendar() {
       const now = new Date();
       calYear = now.getFullYear();
