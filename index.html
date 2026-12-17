@@ -14,6 +14,7 @@
       --white: #ffffff;
       --text-muted: #cbd5e1;
       --border: #1e293b;
+      --accent: #38bdf8;
     }
 
     * {
@@ -33,11 +34,14 @@
 
     header {
       background-color: var(--black);
-      padding: 18px 20px;
+      padding: 16px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
     header h1 {
@@ -60,33 +64,90 @@
 
     main {
       flex: 1;
-      padding: 20px;
+      padding: 18px 20px 36px;
       max-width: 520px;
       width: 100%;
       margin: 0 auto;
     }
 
-    /* Tela Inicial (Abas / Áreas) */
-    .hub-title {
-      font-size: 0.95rem;
+    /* Resumo Hoje e Amanhã */
+    .upcoming-box {
+      background-color: var(--black);
+      border: 1px solid var(--white);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .upcoming-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .upcoming-group {
+      margin-bottom: 10px;
+    }
+
+    .upcoming-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .upcoming-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .upcoming-item {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 4px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .upcoming-item:last-child {
+      border-bottom: none;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      background-color: var(--bg-card);
+      color: var(--white);
+      border: 1px solid var(--text-muted);
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Menu Principal */
+    .hub-title {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
     .grid-buttons {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .area-btn {
       background-color: var(--bg-card);
       border: 1px solid var(--white);
       border-radius: 12px;
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       color: var(--white);
       cursor: pointer;
       width: 100%;
@@ -100,8 +161,8 @@
     }
 
     .logo-box {
-      width: 54px;
-      height: 54px;
+      width: 50px;
+      height: 50px;
       border-radius: 10px;
       background-color: var(--white);
       display: flex;
@@ -118,34 +179,48 @@
     }
 
     .area-info h2 {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       margin-bottom: 2px;
     }
 
     .area-info p {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
-    /* Tela Interna da Área */
-    #area-view {
+    /* Formulários de Tarefa */
+    #area-view, #calendar-view {
       display: none;
     }
 
     .task-form {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
+      flex-direction: column;
       gap: 8px;
       margin-bottom: 18px;
     }
 
-    .task-form input {
-      flex: 1;
-      padding: 12px;
+    .task-form input, .task-form select {
+      width: 100%;
+      padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid var(--white);
       background-color: var(--black);
       color: var(--white);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .form-row > * {
+      flex: 1;
     }
 
     .task-form button {
@@ -153,7 +228,7 @@
       color: var(--black);
       border: none;
       border-radius: 8px;
-      padding: 0 16px;
+      padding: 10px 16px;
       font-weight: 700;
       font-size: 0.95rem;
       cursor: pointer;
@@ -179,14 +254,21 @@
 
     .task-item label {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
       flex: 1;
       cursor: pointer;
       font-size: 0.95rem;
     }
 
-    .task-item.done span {
+    .task-meta {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .task-item.done .task-text {
       text-decoration: line-through;
       color: var(--text-muted);
     }
@@ -197,15 +279,103 @@
       color: var(--white);
       border-radius: 6px;
       padding: 4px 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .empty-msg {
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       text-align: center;
-      margin-top: 24px;
+      margin-top: 14px;
+    }
+
+    /* Calendário */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-header button {
+      background-color: var(--black);
+      color: var(--white);
+      border: 1px solid var(--white);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cal-month-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .cal-weekdays div {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .cal-day {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-day.today {
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .cal-day.selected {
+      background-color: var(--white);
+      color: var(--black);
+      font-weight: 700;
+    }
+
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .cal-day.selected .cal-dot {
+      background-color: var(--black);
+    }
+
+    .selected-day-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 18px 0 10px;
     }
   </style>
 </head>
@@ -216,10 +386,33 @@
   </header>
 
   <main>
-    <!-- Primeira Aba: Menu das Áreas -->
+    <!-- Menu Principal -->
     <section id="home-view">
-      <p class="hub-title">Selecione uma área de gestão:</p>
+      <!-- Pequena aba: Hoje e Amanhã -->
+      <div class="upcoming-box">
+        <div class="upcoming-title">Vencem em breve</div>
+        <div class="upcoming-group">
+          <div class="upcoming-label">Hoje</div>
+          <div id="today-list"></div>
+        </div>
+        <div class="upcoming-group">
+          <div class="upcoming-label">Amanhã</div>
+          <div id="tomorrow-list"></div>
+        </div>
+      </div>
+
+      <p class="hub-title">Selecione uma área ou abra o calendário:</p>
       <div class="grid-buttons">
+        <button class="area-btn" onclick="openCalendar()">
+          <div class="logo-box">
+            <img src="calendario.png" alt="Logo Calendário" />
+          </div>
+          <div class="area-info">
+            <h2>Calendário</h2>
+            <p id="count-calendario">Ver compromissos por dia</p>
+          </div>
+        </button>
+
         <button class="area-btn" onclick="openArea('ufsc', 'UFSC')">
           <div class="logo-box">
             <img src="ufsc.png" alt="Logo UFSC" />
@@ -254,29 +447,97 @@
 
     <!-- Tela da Área Selecionada -->
     <section id="area-view">
-      <form class="task-form" onsubmit="addTask(event)">
-        <input type="text" id="task-input" placeholder="Nova tarefa..." required />
-        <button type="submit">Adicionar</button>
+      <form class="task-form" onsubmit="addAreaTask(event)">
+        <input type="text" id="task-input" placeholder="Nova tarefa ou compromisso..." required />
+        <div class="form-row">
+          <input type="date" id="task-date" />
+          <input type="time" id="task-time" />
+        </div>
+        <button type="submit">Adicionar (vai para o calendário se tiver data)</button>
       </form>
       <ul class="task-list" id="task-list"></ul>
       <p class="empty-msg" id="empty-msg">Nenhuma tarefa por aqui ainda.</p>
     </section>
+
+    <!-- Tela de Calendário -->
+    <section id="calendar-view">
+      <div class="cal-header">
+        <button type="button" onclick="changeMonth(-1)">&lt;</button>
+        <div class="cal-month-title" id="cal-month-title"></div>
+        <button type="button" onclick="changeMonth(1)">&gt;</button>
+      </div>
+
+      <div class="cal-weekdays">
+        <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+      </div>
+      <div class="cal-days" id="cal-days"></div>
+
+      <div class="selected-day-title" id="selected-day-title"></div>
+
+      <form class="task-form" onsubmit="addCalendarTask(event)">
+        <input type="text" id="cal-task-input" placeholder="Novo compromisso neste dia..." required />
+        <div class="form-row">
+          <input type="time" id="cal-task-time" />
+          <select id="cal-task-area">
+            <option value="ufsc">UFSC</option>
+            <option value="babitonga">Babitonga</option>
+            <option value="particular" selected>Particular</option>
+          </select>
+        </div>
+        <button type="submit">Salvar no Calendário</button>
+      </form>
+
+      <ul class="task-list" id="cal-task-list"></ul>
+      <p class="empty-msg" id="cal-empty-msg">Nenhum compromisso para este dia.</p>
+    </section>
   </main>
 
   <script>
+    const AREA_LABELS = { ufsc: 'UFSC', babitonga: 'Babitonga', particular: 'Particular' };
     let currentArea = null;
+    let calYear, calMonth, selectedDateStr;
+
+    function toDateStr(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatBR(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
 
     function getData() {
       const saved = localStorage.getItem('gestao_pessoal_v1');
-      return saved ? JSON.parse(saved) : { ufsc: [], babitonga: [], particular: [] };
+      if (!saved) return { ufsc: [], babitonga: [], particular: [] };
+      const parsed = JSON.parse(saved);
+      return {
+        ufsc: parsed.ufsc || [],
+        babitonga: parsed.babitonga || [],
+        particular: parsed.particular || []
+      };
     }
 
     function saveData(data) {
       localStorage.setItem('gestao_pessoal_v1', JSON.stringify(data));
-      updateCounts();
+      updateHome();
     }
 
-    function updateCounts() {
+    function getAllTasksWithMeta() {
+      const data = getData();
+      const all = [];
+      ['ufsc', 'babitonga', 'particular'].forEach(area => {
+        data[area].forEach((task, index) => {
+          all.push({ ...task, area, index });
+        });
+      });
+      return all;
+    }
+
+    function updateHome() {
       const data = getData();
       ['ufsc', 'babitonga', 'particular'].forEach(area => {
         const pending = data[area].filter(t => !t.done).length;
@@ -285,27 +546,62 @@
           el.textContent = pending === 1 ? '1 tarefa pendente' : `${pending} tarefas pendentes`;
         }
       });
+
+      const today = new Date();
+      const tomorrow = new Date();
+      tomorrow.setDate(today.getDate() + 1);
+      const todayStr = toDateStr(today);
+      const tomorrowStr = toDateStr(tomorrow);
+
+      const allPending = getAllTasksWithMeta().filter(t => !t.done && t.date);
+      const scheduledCount = allPending.length;
+      document.getElementById('count-calendario').textContent =
+        scheduledCount === 1 ? '1 compromisso agendado' : `${scheduledCount} compromissos agendados`;
+
+      renderUpcomingList('today-list', allPending.filter(t => t.date === todayStr));
+      renderUpcomingList('tomorrow-list', allPending.filter(t => t.date === tomorrowStr));
     }
 
-    function openArea(areaKey, areaTitle) {
-      currentArea = areaKey;
-      document.getElementById('header-title').textContent = areaTitle;
+    function renderUpcomingList(elementId, items) {
+      const container = document.getElementById(elementId);
+      if (items.length === 0) {
+        container.innerHTML = '<div class="upcoming-item"><span>Nada pendente</span></div>';
+        return;
+      }
+      items.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+      container.innerHTML = items.map(item => `
+        <div class="upcoming-item">
+          <span>${item.time ? item.time + ' - ' : ''}${item.text}</span>
+          <span class="tag">${AREA_LABELS[item.area]}</span>
+        </div>
+      `).join('');
+    }
+
+    function hideAllViews() {
       document.getElementById('home-view').style.display = 'none';
-      document.getElementById('area-view').style.display = 'block';
-      document.getElementById('back-btn').style.display = 'inline-block';
-      renderTasks();
+      document.getElementById('area-view').style.display = 'none';
+      document.getElementById('calendar-view').style.display = 'none';
     }
 
     function goHome() {
       currentArea = null;
       document.getElementById('header-title').textContent = 'Gestão Pessoal';
-      document.getElementById('area-view').style.display = 'none';
+      hideAllViews();
       document.getElementById('home-view').style.display = 'block';
       document.getElementById('back-btn').style.display = 'none';
-      updateCounts();
+      updateHome();
     }
 
-    function renderTasks() {
+    function openArea(areaKey, areaTitle) {
+      currentArea = areaKey;
+      document.getElementById('header-title').textContent = areaTitle;
+      hideAllViews();
+      document.getElementById('area-view').style.display = 'block';
+      document.getElementById('back-btn').style.display = 'inline-block';
+      renderAreaTasks();
+    }
+
+    function renderAreaTasks() {
       const data = getData();
       const tasks = data[currentArea] || [];
       const list = document.getElementById('task-list');
@@ -315,51 +611,175 @@
       empty.style.display = tasks.length === 0 ? 'block' : 'none';
 
       tasks.forEach((task, index) => {
+        const meta = [];
+        if (task.date) meta.push(formatBR(task.date));
+        if (task.time) meta.push(task.time);
+
         const li = document.createElement('li');
         li.className = `task-item ${task.done ? 'done' : ''}`;
         li.innerHTML = `
           <label>
-            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask(${index})" />
-            <span>${task.text}</span>
+            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask('${currentArea}', ${index}, 'area')" />
+            <div>
+              <span class="task-text">${task.text}</span>
+              ${meta.length ? `<span class="task-meta">${meta.join(' • ')}</span>` : ''}
+            </div>
           </label>
-          <button class="del-btn" onclick="deleteTask(${index})">Excluir</button>
+          <button class="del-btn" onclick="deleteTask('${currentArea}', ${index}, 'area')">Excluir</button>
         `;
         list.appendChild(li);
       });
     }
 
-    function addTask(e) {
+    function addAreaTask(e) {
       e.preventDefault();
-      const input = document.getElementById('task-input');
-      const text = input.value.trim();
+      const text = document.getElementById('task-input').value.trim();
+      const date = document.getElementById('task-date').value;
+      const time = document.getElementById('task-time').value;
       if (!text || !currentArea) return;
 
       const data = getData();
-      data[currentArea].unshift({ text, done: false });
+      data[currentArea].unshift({ text, date: date || '', time: time || '', done: false });
       saveData(data);
-      input.value = '';
-      renderTasks();
+
+      document.getElementById('task-input').value = '';
+      document.getElementById('task-date').value = '';
+      document.getElementById('task-time').value = '';
+      renderAreaTasks();
     }
 
-    function toggleTask(index) {
-      const data = getData();
-      data[currentArea][index].done = !data[currentArea][index].done;
-      saveData(data);
-      renderTasks();
+    function openCalendar() {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      selectedDateStr = toDateStr(now);
+      document.getElementById('header-title').textContent = 'Calendário';
+      hideAllViews();
+      document.getElementById('calendar-view').style.display = 'block';
+      document.getElementById('back-btn').style.display = 'inline-block';
+      renderCalendar();
     }
 
-    function deleteTask(index) {
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear--;
+      } else if (calMonth > 11) {
+        calMonth = 0;
+        calYear++;
+      }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const monthName = new Date(calYear, calMonth, 1).toLocaleDateString('pt-BR', {
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('cal-month-title').textContent = monthName;
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayStr = toDateStr(new Date());
+
+      const allDatesWithTasks = new Set(
+        getAllTasksWithMeta().filter(t => t.date && !t.done).map(t => t.date)
+      );
+
+      const grid = document.getElementById('cal-days');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.className = 'cal-day empty';
+        grid.appendChild(emptyCell);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const cell = document.createElement('div');
+        cell.className = 'cal-day';
+        if (dateStr === todayStr) cell.classList.add('today');
+        if (dateStr === selectedDateStr) cell.classList.add('selected');
+
+        cell.innerHTML = `<span>${d}</span>${allDatesWithTasks.has(dateStr) ? '<span class="cal-dot"></span>' : ''}`;
+        cell.onclick = () => {
+          selectedDateStr = dateStr;
+          renderCalendar();
+        };
+        grid.appendChild(cell);
+      }
+
+      renderCalendarDayTasks();
+    }
+
+    function renderCalendarDayTasks() {
+      document.getElementById('selected-day-title').textContent =
+        `Compromissos de ${formatBR(selectedDateStr)}`;
+
+      const items = getAllTasksWithMeta().filter(t => t.date === selectedDateStr);
+      items.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+
+      const list = document.getElementById('cal-task-list');
+      const empty = document.getElementById('cal-empty-msg');
+      list.innerHTML = '';
+      empty.style.display = items.length === 0 ? 'block' : 'none';
+
+      items.forEach(item => {
+        const li = document.createElement('li');
+        li.className = `task-item ${item.done ? 'done' : ''}`;
+        li.innerHTML = `
+          <label>
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTask('${item.area}', ${item.index}, 'calendar')" />
+            <div>
+              <span class="task-text">${item.text}</span>
+              <span class="task-meta">${item.time ? item.time + ' • ' : ''}${AREA_LABELS[item.area]}</span>
+            </div>
+          </label>
+          <button class="del-btn" onclick="deleteTask('${item.area}', ${item.index}, 'calendar')">Excluir</button>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function addCalendarTask(e) {
+      e.preventDefault();
+      const text = document.getElementById('cal-task-input').value.trim();
+      const time = document.getElementById('cal-task-time').value;
+      const area = document.getElementById('cal-task-area').value;
+      if (!text || !selectedDateStr) return;
+
       const data = getData();
-      data[currentArea].splice(index, 1);
+      data[area].unshift({ text, date: selectedDateStr, time: time || '', done: false });
       saveData(data);
-      renderTasks();
+
+      document.getElementById('cal-task-input').value = '';
+      document.getElementById('cal-task-time').value = '';
+      renderCalendar();
+    }
+
+    function toggleTask(area, index, origin) {
+      const data = getData();
+      data[area][index].done = !data[area][index].done;
+      saveData(data);
+      if (origin === 'area') renderAreaTasks();
+      else renderCalendar();
+    }
+
+    function deleteTask(area, index, origin) {
+      const data = getData();
+      data[area].splice(index, 1);
+      saveData(data);
+      if (origin === 'area') renderAreaTasks();
+      else renderCalendar();
     }
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
-    updateCounts();
+    updateHome();
   </script>
 </body>
 </html>
