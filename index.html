@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a192f" />
+  <title>Gestão Pessoal</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg-navy: #0a192f;
+      --bg-card: #112240;
+      --black: #000000;
+      --white: #ffffff;
+      --text-muted: #cbd5e1;
+      --border: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-navy);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--black);
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .back-btn {
+      background: var(--white);
+      color: var(--black);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    main {
+      flex: 1;
+      padding: 20px;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Tela Inicial (Abas / Áreas) */
+    .hub-title {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .grid-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .area-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--white);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--white);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      transition: transform 0.1s ease, background-color 0.2s ease;
+    }
+
+    .area-btn:active {
+      transform: scale(0.98);
+      background-color: var(--black);
+    }
+
+    .logo-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      background-color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .area-info h2 {
+      font-size: 1.1rem;
+      margin-bottom: 2px;
+    }
+
+    .area-info p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Tela Interna da Área */
+    #area-view {
+      display: none;
+    }
+
+    .task-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .task-form input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--white);
+      background-color: var(--black);
+      color: var(--white);
+      font-size: 0.95rem;
+    }
+
+    .task-form button {
+      background-color: var(--white);
+      color: var(--black);
+      border: none;
+      border-radius: 8px;
+      padding: 0 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .task-item label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .task-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .del-btn {
+      background: transparent;
+      border: 1px solid var(--text-muted);
+      color: var(--white);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .empty-msg {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="header-title">Gestão Pessoal</h1>
+    <button class="back-btn" id="back-btn" onclick="goHome()">Voltar</button>
+  </header>
+
+  <main>
+    <!-- Primeira Aba: Menu das Áreas -->
+    <section id="home-view">
+      <p class="hub-title">Selecione uma área de gestão:</p>
+      <div class="grid-buttons">
+        <button class="area-btn" onclick="openArea('ufsc', 'UFSC')">
+          <div class="logo-box">
+            <img src="ufsc.png" alt="Logo UFSC" />
+          </div>
+          <div class="area-info">
+            <h2>UFSC</h2>
+            <p id="count-ufsc">0 tarefas pendentes</p>
+          </div>
+        </button>
+
+        <button class="area-btn" onclick="openArea('babitonga', 'Babitonga')">
+          <div class="logo-box">
+            <img src="babitonga.png" alt="Logo Babitonga" />
+          </div>
+          <div class="area-info">
+            <h2>Babitonga</h2>
+            <p id="count-babitonga">0 tarefas pendentes</p>
+          </div>
+        </button>
+
+        <button class="area-btn" onclick="openArea('particular', 'Particular')">
+          <div class="logo-box">
+            <img src="particular.png" alt="Ícone Particular" />
+          </div>
+          <div class="area-info">
+            <h2>Particular</h2>
+            <p id="count-particular">0 tarefas pendentes</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Tela da Área Selecionada -->
+    <section id="area-view">
+      <form class="task-form" onsubmit="addTask(event)">
+        <input type="text" id="task-input" placeholder="Nova tarefa..." required />
+        <button type="submit">Adicionar</button>
+      </form>
+      <ul class="task-list" id="task-list"></ul>
+      <p class="empty-msg" id="empty-msg">Nenhuma tarefa por aqui ainda.</p>
+    </section>
+  </main>
+
+  <script>
+    let currentArea = null;
+
+    function getData() {
+      const saved = localStorage.getItem('gestao_pessoal_v1');
+      return saved ? JSON.parse(saved) : { ufsc: [], babitonga: [], particular: [] };
+    }
+
+    function saveData(data) {
+      localStorage.setItem('gestao_pessoal_v1', JSON.stringify(data));
+      updateCounts();
+    }
+
+    function updateCounts() {
+      const data = getData();
+      ['ufsc', 'babitonga', 'particular'].forEach(area => {
+        const pending = data[area].filter(t => !t.done).length;
+        const el = document.getElementById(`count-${area}`);
+        if (el) {
+          el.textContent = pending === 1 ? '1 tarefa pendente' : `${pending} tarefas pendentes`;
+        }
+      });
+    }
+
+    function openArea(areaKey, areaTitle) {
+      currentArea = areaKey;
+      document.getElementById('header-title').textContent = areaTitle;
+      document.getElementById('home-view').style.display = 'none';
+      document.getElementById('area-view').style.display = 'block';
+      document.getElementById('back-btn').style.display = 'inline-block';
+      renderTasks();
+    }
+
+    function goHome() {
+      currentArea = null;
+      document.getElementById('header-title').textContent = 'Gestão Pessoal';
+      document.getElementById('area-view').style.display = 'none';
+      document.getElementById('home-view').style.display = 'block';
+      document.getElementById('back-btn').style.display = 'none';
+      updateCounts();
+    }
+
+    function renderTasks() {
+      const data = getData();
+      const tasks = data[currentArea] || [];
+      const list = document.getElementById('task-list');
+      const empty = document.getElementById('empty-msg');
+
+      list.innerHTML = '';
+      empty.style.display = tasks.length === 0 ? 'block' : 'none';
+
+      tasks.forEach((task, index) => {
+        const li = document.createElement('li');
+        li.className = `task-item ${task.done ? 'done' : ''}`;
+        li.innerHTML = `
+          <label>
+            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask(${index})" />
+            <span>${task.text}</span>
+          </label>
+          <button class="del-btn" onclick="deleteTask(${index})">Excluir</button>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function addTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('task-input');
+      const text = input.value.trim();
+      if (!text || !currentArea) return;
+
+      const data = getData();
+      data[currentArea].unshift({ text, done: false });
+      saveData(data);
+      input.value = '';
+      renderTasks();
+    }
+
+    function toggleTask(index) {
+      const data = getData();
+      data[currentArea][index].done = !data[currentArea][index].done;
+      saveData(data);
+      renderTasks();
+    }
+
+    function deleteTask(index) {
+      const data = getData();
+      data[currentArea].splice(index, 1);
+      saveData(data);
+      renderTasks();
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    updateCounts();
+  </script>
+</body>
+</html>
